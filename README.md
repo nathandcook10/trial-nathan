@@ -49,3 +49,7 @@ netlify dev
 ```
 
 If your browser doesn't navigate to the site automatically, visit [localhost:8888](http://localhost:8888).
+
+## Target stock monitor
+
+This repo also contains a standalone Python stock monitor for Target product pages in [`stock-monitor/`](stock-monitor/README.md). It is unrelated to the Astro site and is not part of its build.

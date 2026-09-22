@@ -1,0 +1,80 @@
+# Runs the Target stock monitor on GitHub's runners.
+#
+# Each run loops for ~55 minutes (checking every ~5 min with jitter), then saves
+# the SQLite database to the `stock-data` branch. A new run is queued every 15
+# minutes; the concurrency group holds it until the current run finishes, so
+# coverage is close to continuous even when GitHub delays scheduled runs.
+#
+# Needs repository secrets PUSHOVER_TOKEN and PUSHOVER_USER.
+# Scheduled workflows only run from the default branch.
+name: Target stock monitor
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: target-stock-monitor
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    defaults:
+      run:
+        working-directory: stock-monitor
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restore database from stock-data branch
+        id: restore
+        run: |
+          set +e
+          git ls-remote --exit-code --heads origin stock-data > /dev/null
+          rc=$?
+          set -e
+          if [ "$rc" -eq 0 ]; then
+            git fetch --depth=1 origin stock-data
+            git show FETCH_HEAD:stock.db > stock.db.tmp
+            mv stock.db.tmp stock.db
+            echo "Restored $(du -h stock.db | cut -f1) database"
+          elif [ "$rc" -eq 2 ]; then
+            echo "No stock-data branch yet; starting a fresh database"
+          else
+            echo "Could not reach origin; refusing to start fresh and overwrite history"
+            exit 1
+          fi
+
+      - name: Monitor for ~55 minutes
+        env:
+          PUSHOVER_TOKEN: ${{ secrets.PUSHOVER_TOKEN }}
+          PUSHOVER_USER: ${{ secrets.PUSHOVER_USER }}
+          TARGET_API_KEY: ${{ secrets.TARGET_API_KEY }}
+        run: python -u monitor.py --db stock.db --duration 3300
+
+      - name: Save database to stock-data branch
+        # Save even if monitoring failed or was cancelled, but never if the
+        # restore failed (that would overwrite history with an empty DB).
+        if: always() && steps.restore.outcome == 'success'
+        run: |
+          [ -f stock.db ] || exit 0
+          python report.py --db stock.db > report.txt || true
+          mkdir -p "$RUNNER_TEMP/data"
+          cp stock.db report.txt "$RUNNER_TEMP/data/"
+          cd "$RUNNER_TEMP/data"
+          git init -q -b stock-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stock.db report.txt
+          git commit -q -m "Stock data as of $(TZ=America/Los_Angeles date '+%Y-%m-%d %H:%M %Z')"
+          # Single-commit branch, force-pushed, so the repo doesn't grow a copy of the DB every hour.
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" stock-data

@@ -1,0 +1,18 @@
+{
+  "settings": {
+    "zip": "94103",
+    "state": "CA"
+  },
+  "products": [
+    {
+      "name": "Example high-priority item (replace me)",
+      "url": "https://www.target.com/p/replace-with-real-product/-/A-12345678",
+      "priority": "high"
+    },
+    {
+      "name": "Example normal item (replace me)",
+      "url": "https://www.target.com/p/replace-with-real-product/-/A-87654321",
+      "priority": "normal"
+    }
+  ]
+}

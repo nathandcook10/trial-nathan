@@ -1,0 +1,26 @@
+# systemd unit for running the monitor 24/7 on a Linux VPS.
+# Install: see stock-monitor/README.md ("Option A: VPS").
+[Unit]
+Description=Target stock monitor
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=stockmon
+WorkingDirectory=/opt/target-stock-monitor/stock-monitor
+EnvironmentFile=/etc/stock-monitor.env
+ExecStart=/usr/bin/python3 -u monitor.py --db /var/lib/stock-monitor/stock.db
+# If it ever crashes, wait a full minute before restarting (no rapid retries).
+Restart=always
+RestartSec=60
+
+# Hardening: the service only needs to write its database.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/stock-monitor
+
+[Install]
+WantedBy=multi-user.target
