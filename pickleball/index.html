@@ -2,347 +2,427 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Plympton Pickleball 60+</title>
-<meta name="claude:search" content="A one-page website and business plan for a friendly over-60s pickleball group in Plympton, Plymouth, run in local school sports halls. It covers how sessions work, the two candidate school venues, a feasibility check, costs, pricing, a session profit calculator, marketing, safety, risks and a launch timeline. Bright court-blue design with a drawn indoor pickleball court and lime-yellow ball accents.">
+<meta name="claude:search" content="A mobile-friendly website and business plan for a friendly over-60s pickleball group in Plympton, Plymouth, run in local school sports halls. It covers how sessions work, candidate venues, feasibility, costs and a session calculator, a marketing strategy with a swipeable slide deck, a lifestyle photography shot list and a launch timeline. Deep court-blue and lime design with a drawn sunlit sports hall and pickleball court.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0b1a2e);--ink:light-dark(#0d1b2a,#eef3fa);--soft:light-dark(#4a5a6c,#a9b8cb);
---court:#1f5fa8;--court2:#174a86;--ball:#d9f03a;--orange:#f26b38;
---panel:light-dark(#eef4fb,#12253f);--line:light-dark(#d4deea,#23395a)}
+--bg:light-dark(#ffffff,#081628);--ink:light-dark(#0b1a2c,#eef3fa);--soft:light-dark(#4a5b6e,#a7b7ca);
+--deep:#0b2a52;--court:#1f5fa8;--ball:#d9f03a;--orange:#f26b38;--maple:#d9a565;
+--panel:light-dark(#eef4fb,#0f2340);--line:light-dark(#d3deeb,#21385a);--card:light-dark(#ffffff,#0c1e36);
+--hi:light-dark(#1f5fa8,#d9f03a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
+html{scroll-padding-top:64px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,"Arial Black",system-ui,sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;margin:0 0 .5em}
-h1{font-size:clamp(34px,5.4vw,56px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:21px;line-height:1.2}
-p{margin:0 0 1em;max-width:68ch}
+h1,h2,h3{font-family:Archivo,"Arial Narrow",Arial,sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;margin:0 0 .45em;letter-spacing:-.01em}
+h1{font-size:clamp(38px,7vw,64px)}h2{font-size:clamp(30px,4.6vw,46px)}h3{font-size:21px;line-height:1.2}
+p{margin:0 0 1em;max-width:66ch}
 a{color:inherit}
-.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+img,svg{max-width:100%}
+.band{padding-block:clamp(44px,7vw,96px);padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-.lead{font-size:19px;color:var(--soft)}
-.blue{background:var(--court);color:#fff}.blue .lead{color:#d6e5f7}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--soft);max-width:60ch}
+.kick{font-weight:700;color:var(--hi);margin-bottom:10px;font-size:16px}
+.dark{background:var(--deep);color:#fff}.dark .lead{color:#c9d8ec}.dark .kick{color:var(--ball)}
+.blue{background:var(--court);color:#fff}.blue .lead{color:#d9e6f6}.blue .kick{color:var(--ball)}
 .panel{background:var(--panel)}
-nav{position:sticky;top:0;z-index:5;background:var(--court2);color:#fff}
-nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)}
-nav b{flex:none;font-family:Archivo,sans-serif;font-stretch:112%;white-space:nowrap}
-nav b i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--ball);margin-right:8px;vertical-align:-1px}
-.scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-.scroll a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}
-.scroll a:hover,.scroll a:focus-visible{background:#ffffff22}
-:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--deep) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+nav .wrap{display:flex;align-items:center;gap:14px;padding:8px max(5vw,18px)}
+.logo{flex:none;display:flex;align-items:center;gap:10px;font:800 17px/1 Archivo,sans-serif;font-stretch:112%;text-decoration:none}
+.logo svg{width:28px;height:28px}
+.scroll{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 88%,transparent)}
+.scroll::-webkit-scrollbar{display:none}
+.scroll a{flex:none;text-decoration:none;padding:12px 12px;border-radius:999px;font-size:15px;color:#d9e6f6}
+.scroll a:hover{background:#ffffff1a;color:#fff}
+@media(max-width:640px){.logo span{display:none}}
+
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
-@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
-.hero svg{width:100%;height:auto;display:block}
-.facts{display:flex;flex-wrap:wrap;gap:12px 28px;margin:24px 0 28px}
-.facts div{font-size:15px;color:#d6e5f7}.facts strong{display:block;font:800 34px/1 Archivo,sans-serif;font-stretch:112%;color:var(--ball)}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ball);color:#0d1b2a;font-weight:700;text-decoration:none;border:0;font-size:17px;cursor:pointer;font-family:inherit}
-.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor;margin-left:8px}
+.hero{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{color:#fff}
+.hero .lead{color:#c9d8ec}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#ffffff14;border:1px solid #ffffff2e;border-radius:999px;padding:6px 14px 6px 8px;font-size:15px;margin-bottom:22px;color:#e6eef8}
+.pill i{width:18px;height:18px;border-radius:50%;background:var(--ball);display:block}
+.scene{border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -20px #000a;aspect-ratio:4/3.2;background:#c99a5d}
+.scene svg{display:block;width:100%;height:100%}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin:28px 0 30px;border-radius:18px;overflow:hidden}
+.facts div{background:#ffffff10;padding:14px 12px;font-size:14px;color:#c9d8ec;line-height:1.3}
+.facts strong{display:block;font:800 clamp(26px,3.4vw,34px)/1 Archivo,sans-serif;font-stretch:112%;color:var(--ball);margin-bottom:6px}
+@media(max-width:480px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;background:var(--ball);color:#0b1a2c;font-weight:700;text-decoration:none;border:0;font-size:17px;cursor:pointer;font-family:inherit}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #ffffff80}
+
 /* verdict */
-.verdict{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px)}
-@media(max-width:820px){.verdict{grid-template-columns:minmax(0,1fr)}}
-.big{font:800 clamp(64px,10vw,120px)/.9 Archivo,sans-serif;font-stretch:112%;color:var(--court)}
-:root[data-theme=dark] .big{color:var(--ball)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:var(--ball)}}
-.checks{list-style:none;padding:0;margin:0;display:grid;gap:14px}
-.checks li{padding:16px 18px;background:var(--panel);border-radius:14px}
-.checks b{display:block;font-size:18px}
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;counter-reset:s}
-.steps div{counter-increment:s;padding-top:18px;border-top:4px solid var(--ball)}
-.steps div::before{content:counter(s);font:800 40px/1 Archivo,sans-serif;color:var(--ball);display:block;margin-bottom:8px}
-.steps p{color:#d6e5f7;font-size:16px}
-/* venues */
-.venues{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
-.venue{background:var(--bg);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line)}
-.tag{align-self:flex-start;font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--ball);color:#0d1b2a}
-.tag.b{background:var(--court);color:#fff}.tag.c{background:var(--line);color:var(--ink)}
-.venue ul{margin:6px 0 8px;padding-left:20px}.venue li{margin-bottom:4px}
+.verdict{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px)}
+@media(max-width:860px){.verdict{grid-template-columns:minmax(0,1fr)}}
+.big{font:800 clamp(88px,15vw,168px)/.85 Archivo,sans-serif;font-stretch:112%;color:var(--hi);margin-bottom:18px;letter-spacing:-.03em}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.checks li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px;background:var(--panel);border-radius:20px}
+.checks span{width:44px;height:44px;border-radius:50%;background:var(--ball);color:#0b1a2c;display:grid;place-items:center;font:800 19px Archivo,sans-serif}
+.checks b{display:block;font-size:18px;margin-bottom:2px}
 .small{font-size:14px;color:var(--soft)}
-.note{border-left:4px solid var(--orange);padding:12px 16px;background:var(--panel);border-radius:0 12px 12px 0;margin-top:24px;max-width:none}
-/* bars */
-.bars{display:grid;gap:10px;margin:12px 0}
-.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;font-size:15px}
-.bar span:nth-child(2){height:22px;border-radius:6px;background:var(--panel);overflow:hidden}
-.bar i{display:block;height:100%;background:var(--court);border-radius:6px}
-.bar span:last-child{text-align:right;font-weight:700}
-@media(max-width:520px){.bar{grid-template-columns:minmax(0,1fr) 4.5em}.bar span:nth-child(2){grid-column:1/-1;order:3}}
-/* plan grid */
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,4vw,48px)}
+.dark .small,.blue .small{color:#b9cbe2}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:28px}
+@media(max-width:980px){.steps{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}}
+.steps div{background:#ffffff12;border-radius:22px;padding:22px}
+.steps em{font:800 15px/1 Archivo,sans-serif;font-style:normal;color:#0b1a2c;background:var(--ball);border-radius:999px;padding:6px 12px;display:inline-block;margin-bottom:14px}
+.steps p{color:#d9e6f6;font-size:16px;margin:0}
+
+/* venues */
+.venues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+@media(max-width:760px){.venues{grid-template-columns:minmax(0,1fr)}}
+.venue{background:var(--card);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:4px;box-shadow:0 1px 0 var(--line),0 12px 30px -18px #0b2a5240}
+.venue.top{background:var(--deep);color:#fff}
+.venue.top .small{color:#b9cbe2}
+.tag{align-self:flex-start;font-size:14px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--panel);color:var(--ink);margin-bottom:8px}
+.venue.top .tag{background:var(--ball);color:#0b1a2c}
+.venue ul{margin:6px 0 10px;padding-left:20px}.venue li{margin-bottom:4px}
+.callout{margin-top:22px;padding:22px 24px;border-radius:24px;background:var(--ball);color:#0b1a2c;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start}
+.callout p{margin:0;max-width:none}
+.callout svg{width:46px;height:46px}
+
+/* photography */
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+@media(max-width:900px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.shots{grid-template-columns:minmax(0,1fr)}}
+.shot{border-radius:24px;overflow:hidden;background:var(--card);box-shadow:0 1px 0 var(--line),0 12px 30px -18px #0b2a5240;display:flex;flex-direction:column}
+.shot .ph{aspect-ratio:4/3;position:relative;display:flex;align-items:flex-end;padding:16px;color:#fff}
+.shot .ph svg{position:absolute;inset:0;width:100%;height:100%}
+.shot .ph b{position:relative;font:800 13px/1 Archivo,sans-serif;font-stretch:112%;background:#0b1a2ccc;padding:7px 11px;border-radius:999px}
+.shot .tx{padding:18px 20px 20px}
+.shot h3{font-size:19px;margin-bottom:6px}
+.shot p{font-size:16px;margin:0 0 10px}
+.shot .use{font-size:14px;color:var(--soft);margin:0}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:36px}
+@media(max-width:760px){.rules{grid-template-columns:minmax(0,1fr)}}
+.rules ul{padding-left:20px;margin:0}.rules li{margin-bottom:8px}
+.srcs{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.srcs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--card);box-shadow:0 1px 0 var(--line);text-decoration:none;font-weight:700;font-size:15px}
+
+/* plan */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.two ul{padding-left:20px}.two li{margin-bottom:6px}
+.price{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 8px}
+@media(max-width:760px){.price{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.price div{background:var(--panel);border-radius:20px;padding:18px;font-size:15px;line-height:1.35}
+.price strong{display:block;font:800 34px/1 Archivo,sans-serif;font-stretch:112%;color:var(--hi);margin-bottom:8px}
 table{border-collapse:collapse;width:100%;font-size:16px}
-th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:14px;color:var(--soft);font-weight:700}
 td.n,th.n{text-align:right;white-space:nowrap}
-tfoot td{font-weight:700;border-bottom:0}
-.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:8px 0 20px}
-.price div{background:var(--panel);border-radius:14px;padding:16px}
-.price strong{display:block;font:800 32px/1 Archivo,sans-serif;font-stretch:112%;color:var(--court)}
-:root[data-theme=dark] .price strong{color:var(--ball)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .price strong{color:var(--ball)}}
+tfoot td{font-weight:700;border-bottom:0;font-size:18px}
+.bars{display:grid;gap:12px;margin:14px 0}
+.bar{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr) 4em;gap:12px;align-items:center;font-size:15px}
+.bar span:nth-child(2){height:26px;border-radius:999px;background:var(--panel);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--court);border-radius:999px}
+.bar span:last-child{text-align:right;font-weight:700}
+
 /* calculator */
-.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start;margin-top:24px}
 @media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}}
-.calc label{display:grid;grid-template-columns:minmax(0,1fr) 6.5em;gap:4px 12px;align-items:center;margin-bottom:14px;font-weight:700}
-.calc input[type=number]{font:inherit;font-size:17px;padding:10px;border-radius:10px;border:2px solid #ffffff55;background:#ffffff14;color:#fff;width:100%;min-height:44px}
-.calc input[type=range]{grid-column:1/-1;accent-color:var(--ball);width:100%;height:28px}
-.out{background:#0d1b2a40;border-radius:18px;padding:24px}
-.out .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #ffffff22}
-.out .row:last-of-type{border-bottom:0}
-.out .hl{font:800 clamp(40px,6vw,60px)/1 Archivo,sans-serif;font-stretch:112%;color:var(--ball);margin:4px 0 12px}
+.calc label{display:grid;grid-template-columns:minmax(0,1fr) 6em;gap:2px 12px;align-items:center;margin-bottom:12px;font-weight:700}
+.calc input[type=number]{font:inherit;font-size:17px;padding:10px;border-radius:12px;border:2px solid #ffffff40;background:#ffffff12;color:#fff;width:100%;min-height:46px;text-align:right}
+.calc input[type=range]{grid-column:1/-1;accent-color:var(--ball);width:100%;height:32px}
+.out{background:#07203f;border-radius:26px;padding:26px;position:sticky;top:76px}
+@media(max-width:820px){.out{position:static}}
+.out .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #ffffff1f}
+.out .hl{font:800 clamp(48px,8vw,72px)/1 Archivo,sans-serif;font-stretch:112%;color:var(--ball);margin:2px 0 14px}
 .presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.presets button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #ffffff66;background:transparent;color:#fff;font:inherit;font-size:15px;cursor:pointer}
-.presets button:hover{background:#ffffff1f}
+.presets button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #ffffff55;background:transparent;color:#fff;font:inherit;font-size:15px;cursor:pointer}
+.presets button[aria-pressed=true]{background:var(--ball);color:#0b1a2c;border-color:var(--ball)}
+
+/* marketing */
+.goal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;border-radius:24px;overflow:hidden;margin:26px 0 34px}
+@media(max-width:640px){.goal{grid-template-columns:minmax(0,1fr)}}
+.goal div{background:var(--panel);padding:22px}
+.goal strong{display:block;font:800 clamp(40px,6vw,56px)/1 Archivo,sans-serif;font-stretch:112%;color:var(--hi);margin-bottom:6px}
+.people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 36px}
+@media(max-width:980px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.people{grid-template-columns:minmax(0,1fr)}}
+.people div{border-radius:22px;padding:20px;background:var(--card);box-shadow:0 1px 0 var(--line),0 12px 30px -18px #0b2a5240}
+.people b{display:block;font:800 18px/1.2 Archivo,sans-serif;font-stretch:112%;margin-bottom:6px}
+.people p{font-size:16px;margin:0}
+.people q{display:block;margin-top:10px;font-style:italic;color:var(--soft);font-size:15px}
+.chan{display:grid;gap:10px;margin:16px 0 36px}
+.chan div{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) minmax(0,1.6fr);gap:14px;align-items:center}
+.chan span:nth-child(2){height:14px;border-radius:999px;background:var(--panel);overflow:hidden}
+.chan i{display:block;height:100%;border-radius:999px;background:var(--orange)}
+.chan b{font-size:16px}
+.chan em{font-style:normal;font-size:15px;color:var(--soft)}
+@media(max-width:700px){.chan div{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.chan em{grid-column:1/-1;margin-top:-4px}}
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+@media(max-width:900px){.phases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.phases{grid-template-columns:minmax(0,1fr)}}
+.phases div{border-radius:22px;padding:20px;background:#ffffff12}
+.phases b{display:block;color:var(--ball);font-size:15px;margin-bottom:4px}
+.phases h3{color:#fff}
+.phases ul{margin:0;padding-left:18px;color:#d9e6f6;font-size:16px}
+.deck{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-top:30px;padding:20px 22px;border-radius:22px;background:#ffffff14}
+.deck p{margin:0;color:#d9e6f6}
+.deck svg{width:52px;height:52px}
+
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;margin-top:22px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(92%,760px);scroll-snap-align:center;margin:0}
+.gal img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 18px 40px -18px #000a;background:#0b2a52;aspect-ratio:16/9}
+.gal figcaption{font-size:14px;color:#c9d8ec;margin-top:8px}
+.galnav{display:flex;align-items:center;gap:10px;margin-top:6px}
+.galnav button{width:48px;height:48px;border-radius:50%;border:2px solid #ffffff66;background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.galnav span{color:#c9d8ec;font-size:15px}
 /* timeline */
-.tl{display:grid;gap:0}
-.tl div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
-.tl b{color:var(--court)}
-:root[data-theme=dark] .tl b{color:var(--ball)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tl b{color:var(--ball)}}
-.tl div.go{background:var(--ball);color:#0d1b2a;border-radius:12px;padding-inline:14px;border:0}
-.tl div.go b{color:#0d1b2a}
-@media(max-width:520px){.tl div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.tl{display:grid;margin-top:22px}
+.tl div{display:grid;grid-template-columns:10em minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.tl b{color:var(--hi)}
+.tl div.go{background:var(--ball);color:#0b1a2c;border-radius:18px;padding-inline:18px;border:0;margin:6px 0}
+.tl div.go b{color:#0b1a2c}
+@media(max-width:560px){.tl div{grid-template-columns:minmax(0,1fr);gap:2px}}
+
 /* form */
-form{display:grid;gap:14px;max-width:560px}
+form{display:grid;gap:14px;background:var(--panel);padding:clamp(20px,4vw,32px);border-radius:26px}
 form label{display:grid;gap:6px;font-weight:700}
-form input,form select{font:inherit;font-size:16px;padding:12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
-#thanks{display:none;padding:16px;border-radius:12px;background:var(--ball);color:#0d1b2a;font-weight:700}
-footer{background:var(--court2);color:#d6e5f7;font-size:15px}
+form input,form select{font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:50px;width:100%}
+#thanks{display:none;padding:16px;border-radius:14px;background:var(--ball);color:#0b1a2c;font-weight:700}
+footer{background:var(--deep);color:#c9d8ec;font-size:15px;padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
 footer p{max-width:none}
-.scrollt{overflow-x:auto}
-@media(max-width:560px){nav b{display:none}}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-size:13px}.stack td:empty{display:none}}
+.tw{overflow-x:auto}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--soft);font-size:13px}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
-<nav><div class="wrap"><b><i></i>Plympton Pickleball 60+</b>
+<nav><div class="wrap">
+<a class="logo" href="#top"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#d9f03a"/><g fill="#8fa312"><circle cx="9" cy="10" r="2"/><circle cx="16" cy="8" r="2"/><circle cx="12" cy="16" r="2"/><circle cx="19" cy="15" r="2"/><circle cx="15" cy="21" r="1.6"/></g></svg><span>Plympton Pickleball 60+</span></a>
 <div class="scroll">
-<a href="#how">How it works</a><a href="#venues">Venues</a><a href="#doable">Is it doable?</a><a href="#plan">Business plan</a><a href="#numbers">The numbers</a><a href="#launch">Launch plan</a><a href="#join">Register interest</a>
+<a href="#doable">Is it doable?</a><a href="#how">Sessions</a><a href="#venues">Venues</a><a href="#plan">Plan</a><a href="#numbers">Numbers</a><a href="#marketing">Marketing</a><a href="#photos">Photography</a><a href="#launch">Launch</a><a href="#join">Join</a>
 </div></div></nav>
 
-<header class="band blue"><div class="wrap hero">
+<header class="hero band" id="top"><div class="wrap">
 <div>
-<h1>Friendly pickleball for the over-60s, right here in Plympton</h1>
-<p class="lead">Weekly social sessions in a local school sports hall. No waiting list, no experience needed, paddles provided. Just turn up, warm up, and play.</p>
+<div class="pill"><i></i>Starting in Plympton, spring 2027</div>
+<h1>Pickleball for the over-60s, five minutes from home</h1>
+<p class="lead">A friendly weekly session in a local school sports hall. There's no waiting list and no experience needed, and paddles are provided. Turn up, warm up, play some games, then have a cup of tea.</p>
 <div class="facts">
 <div><strong>4</strong>courts in one hall</div>
 <div><strong>16</strong>players a session</div>
-<div><strong>2 hrs</strong>of play, with tea after</div>
-<div><strong>£7</strong>pay as you play</div>
+<div><strong>2 hrs</strong>of doubles</div>
+<div><strong>£7</strong>a session, first one free</div>
 </div>
-<a class="btn" href="#join">Register interest</a><a class="btn ghost" href="#plan">Read the plan</a>
+<div class="btns"><a class="btn" href="#join">Register interest</a><a class="btn ghost" href="#plan">Read the plan</a></div>
 </div>
-<svg viewBox="0 0 560 420" role="img" aria-label="Drawing of an indoor pickleball court with a net, two paddles and a yellow ball">
+<div class="scene">
+<svg viewBox="0 0 640 512" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawing of a sunlit school sports hall with a blue pickleball court, net, two paddles and a yellow ball in mid-air">
 <defs>
-<linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b72c2"/><stop offset="1" stop-color="#1b5596"/></linearGradient>
-<linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9d9b8"/><stop offset="1" stop-color="#d6c19a"/></linearGradient>
-<clipPath id="pc"><ellipse cx="0" cy="0" rx="38" ry="46"/></clipPath>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1e4c9"/><stop offset="1" stop-color="#dfc9a1"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c58f52"/><stop offset="1" stop-color="#d9a565"/></linearGradient>
+<linearGradient id="crt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a6cb8"/><stop offset="1" stop-color="#1b5596"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe8" stop-opacity=".55"/><stop offset="1" stop-color="#fffbe8" stop-opacity="0"/></linearGradient>
+<linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6ff"/><stop offset="1" stop-color="#fff6dc"/></linearGradient>
+<radialGradient id="bl" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#f0ff7a"/><stop offset=".7" stop-color="#d9f03a"/><stop offset="1" stop-color="#a9c21c"/></radialGradient>
+<clipPath id="pc"><ellipse cx="0" cy="0" rx="40" ry="48"/></clipPath>
 </defs>
-<!-- hall wall and floor -->
-<rect x="0" y="0" width="560" height="140" rx="18" fill="url(#wl)"/>
-<rect x="30" y="22" width="110" height="60" rx="4" fill="#f6efe0" opacity=".8"/>
-<rect x="225" y="22" width="110" height="60" rx="4" fill="#f6efe0" opacity=".8"/>
-<rect x="420" y="22" width="110" height="60" rx="4" fill="#f6efe0" opacity=".8"/>
-<path d="M0 120 H560 V402 a18 18 0 0 1 -18 18 H18 a18 18 0 0 1 -18 -18Z" fill="#c9965a"/>
-<path d="M0 120 H560 V140 H0Z" fill="#b5834a"/>
-<!-- court in perspective -->
-<polygon points="150,150 410,150 520,400 40,400" fill="url(#fl)"/>
-<g stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round">
-<polygon points="150,150 410,150 520,400 40,400"/>
-<line x1="280" y1="150" x2="280" y2="226"/>
-<line x1="280" y1="308" x2="280" y2="400"/>
-<line x1="119" y1="226" x2="441" y2="226"/>
-<line x1="83" y1="308" x2="477" y2="308"/>
+<rect width="640" height="512" fill="url(#wall)"/>
+<!-- roof trusses -->
+<g stroke="#c8b08a" stroke-width="6"><path d="M0 26H640"/><path d="M80 26 L60 0M240 26 L230 0M400 26 L410 0M560 26 L580 0"/></g>
+<!-- windows -->
+<g><rect x="54" y="48" width="120" height="74" rx="6" fill="url(#win)"/><rect x="260" y="48" width="120" height="74" rx="6" fill="url(#win)"/><rect x="466" y="48" width="120" height="74" rx="6" fill="url(#win)"/></g>
+<g stroke="#e4d3b2" stroke-width="5"><path d="M114 48v74M320 48v74M526 48v74M54 85h120M260 85h120M466 85h120"/></g>
+<!-- wall bars & basketball hoop -->
+<g fill="#b98e5c"><rect x="600" y="140" width="6" height="60"/><rect x="616" y="140" width="6" height="60"/></g>
+<g stroke="#a07648" stroke-width="3"><path d="M596 150h30M596 162h30M596 174h30M596 186h30"/></g>
+<rect x="18" y="138" width="36" height="22" rx="3" fill="#fff" stroke="#c8b08a" stroke-width="3"/><path d="M26 160 q10 16 20 0" stroke="#f26b38" stroke-width="3" fill="none"/>
+<!-- floor -->
+<rect y="168" width="640" height="344" fill="url(#floor)"/>
+<rect y="160" width="640" height="10" fill="#9c7344"/>
+<g stroke="#b9844a" stroke-width="2" opacity=".55"><path d="M0 220H640M0 280H640M0 350H640M0 430H640"/></g>
+<!-- light beams -->
+<g><polygon points="54,122 174,122 280,512 40,512" fill="url(#beam)"/><polygon points="260,122 380,122 470,512 250,512" fill="url(#beam)"/><polygon points="466,122 586,122 640,420 640,512 470,512" fill="url(#beam)"/></g>
+<!-- court -->
+<polygon points="178,190 462,190 600,500 40,500" fill="#0b2a52" opacity=".18" transform="translate(6 6)"/>
+<polygon points="178,190 462,190 600,500 40,500" fill="url(#crt)"/>
+<g stroke="#fff" stroke-width="4.5" fill="none" stroke-linejoin="round">
+<polygon points="178,190 462,190 600,500 40,500"/>
+<line x1="320" y1="190" x2="320" y2="280"/><line x1="320" y1="382" x2="320" y2="500"/>
+<line x1="140" y1="280" x2="500" y2="280"/><line x1="95" y1="382" x2="545" y2="382"/>
 </g>
-<text x="280" y="298" text-anchor="middle" fill="#ffffffb0" font-family="Archivo,sans-serif" font-size="15" font-weight="800">THE KITCHEN</text>
+<text x="320" y="368" text-anchor="middle" fill="#ffffff9a" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="15" letter-spacing="2">THE KITCHEN</text>
 <!-- net -->
-<polygon points="98,256 462,256 466,282 94,282" fill="#0d1b2a" opacity=".25"/>
-<rect x="96" y="238" width="368" height="30" fill="none" stroke="#0d1b2a" stroke-width="3"/>
-<g stroke="#0d1b2a" stroke-width="1" opacity=".45">
-<path d="M110 238v30M130 238v30M150 238v30M170 238v30M190 238v30M210 238v30M230 238v30M250 238v30M270 238v30M290 238v30M310 238v30M330 238v30M350 238v30M370 238v30M390 238v30M410 238v30M430 238v30M450 238v30"/>
-<path d="M96 248h368M96 258h368"/>
+<polygon points="110,326 530,326 536,348 104,348" fill="#0b1a2c" opacity=".22"/>
+<rect x="108" y="292" width="424" height="36" fill="#0b1a2c" opacity=".12"/>
+<g stroke="#0b1a2c" stroke-width="1.2" opacity=".5"><path d="M108 304h424M108 316h424"/><path d="M128 292v36M150 292v36M172 292v36M194 292v36M216 292v36M238 292v36M260 292v36M282 292v36M304 292v36M326 292v36M348 292v36M370 292v36M392 292v36M414 292v36M436 292v36M458 292v36M480 292v36M502 292v36M524 292v36"/></g>
+<rect x="108" y="288" width="424" height="7" rx="2" fill="#fff"/>
+<rect x="100" y="284" width="9" height="62" rx="3" fill="#2b3a4c"/><rect x="531" y="284" width="9" height="62" rx="3" fill="#2b3a4c"/>
+<!-- ball trail and ball -->
+<path d="M210 440 Q 300 160 420 230" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 9" fill="none" opacity=".75" stroke-linecap="round"/>
+<ellipse cx="398" cy="252" rx="16" ry="5" fill="#0b1a2c" opacity=".25"/>
+<g transform="translate(404 212)"><circle r="22" fill="url(#bl)"/><g fill="#8fa312"><circle cx="-9" cy="-7" r="3.2"/><circle cx="4" cy="-11" r="3.2"/><circle cx="-3" cy="5" r="3.2"/><circle cx="10" cy="3" r="3.2"/><circle cx="-12" cy="7" r="2.4"/><circle cx="4" cy="15" r="2.4"/></g></g>
+<!-- near paddle -->
+<g transform="translate(196 452) rotate(-30)">
+<ellipse cx="10" cy="14" rx="40" ry="48" fill="#0b1a2c" opacity=".25"/>
+<rect x="-8" y="40" width="16" height="50" rx="6" fill="#26313f"/><rect x="-8" y="62" width="16" height="4" fill="#f26b38"/><rect x="-8" y="72" width="16" height="4" fill="#f26b38"/>
+<ellipse rx="40" ry="48" fill="#f26b38"/>
+<g clip-path="url(#pc)"><rect x="10" y="-50" width="40" height="100" fill="#cf4f20"/></g>
+<ellipse rx="40" ry="48" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>
 </g>
-<rect x="96" y="234" width="368" height="7" rx="2" fill="#fff"/>
-<rect x="88" y="232" width="8" height="54" rx="3" fill="#2d3b4c"/><rect x="464" y="232" width="8" height="54" rx="3" fill="#2d3b4c"/>
-<!-- paddle 1 -->
-<g transform="translate(190 352) rotate(-28)">
-<ellipse cx="6" cy="10" rx="38" ry="46" fill="#0d1b2a" opacity=".22"/>
-<rect x="-7" y="38" width="14" height="44" rx="5" fill="#2d3b4c"/>
-<ellipse cx="0" cy="0" rx="38" ry="46" fill="#f26b38"/>
-<g clip-path="url(#pc)"><rect x="8" y="-50" width="40" height="100" fill="#c94f22"/></g>
-<ellipse cx="0" cy="0" rx="38" ry="46" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/>
+<!-- far paddle -->
+<g transform="translate(458 236) rotate(36) scale(.66)">
+<ellipse cx="10" cy="14" rx="40" ry="48" fill="#0b1a2c" opacity=".22"/>
+<rect x="-8" y="40" width="16" height="50" rx="6" fill="#26313f"/>
+<ellipse rx="40" ry="48" fill="#0b2a52"/>
+<g clip-path="url(#pc)"><rect x="10" y="-50" width="40" height="100" fill="#071a33"/></g>
+<ellipse rx="40" ry="48" fill="none" stroke="#d9f03a" stroke-width="4"/>
 </g>
-<!-- paddle 2 -->
-<g transform="translate(395 182) rotate(32) scale(.72)">
-<ellipse cx="6" cy="10" rx="38" ry="46" fill="#0d1b2a" opacity=".22"/>
-<rect x="-7" y="38" width="14" height="44" rx="5" fill="#2d3b4c"/>
-<ellipse cx="0" cy="0" rx="38" ry="46" fill="#0d1b2a"/>
-<g clip-path="url(#pc)"><rect x="8" y="-50" width="40" height="100" fill="#000"/></g>
-<ellipse cx="0" cy="0" rx="38" ry="46" fill="none" stroke="#d9f03a" stroke-width="4"/>
-</g>
-<!-- ball -->
-<ellipse cx="318" cy="330" rx="20" ry="6" fill="#0d1b2a" opacity=".3"/>
-<g transform="translate(330 196)">
-<circle r="20" fill="#d9f03a"/>
-<path d="M0 -20 A20 20 0 0 1 20 0 A20 20 0 0 1 0 20 A14 20 0 0 0 0 -20Z" fill="#b9d020"/>
-<g fill="#8fa312"><circle cx="-8" cy="-7" r="3"/><circle cx="4" cy="-9" r="3"/><circle cx="-4" cy="5" r="3"/><circle cx="8" cy="4" r="3"/><circle cx="-11" cy="5" r="2.2"/></g>
-<circle cx="-8" cy="-10" r="5" fill="#fff" opacity=".5"/>
-</g>
-<path d="M318 310 Q 300 250 322 212" stroke="#fff" stroke-width="2" stroke-dasharray="4 7" fill="none" opacity=".7"/>
+<!-- water bottle and towel by court -->
+<g transform="translate(560 430)"><ellipse cx="6" cy="40" rx="20" ry="5" fill="#0b1a2c" opacity=".2"/><rect x="-6" y="0" width="22" height="40" rx="8" fill="#d9f03a"/><rect x="-2" y="-8" width="14" height="10" rx="3" fill="#26313f"/><rect x="-1" y="6" width="5" height="26" rx="2" fill="#fff" opacity=".5"/></g>
 </svg>
+</div>
 </div></header>
 
 <section class="band" id="doable"><div class="wrap verdict">
 <div>
-<p class="small">The short answer</p>
+<p class="kick">The short answer</p>
 <div class="big">Yes.</div>
-<h2>It can work, and it's small enough to start with one hall and one evening a week</h2>
-<p>Both Plympton secondary schools hire out sports halls to the community. One hall holds four pickleball courts, which is exactly the 8 to 16 players you need. The demand is there too: the existing Plymouth club reportedly has a waiting list of around 200 people.</p>
+<h2>It's doable with one hall and one evening a week</h2>
+<p>Both Plympton secondary schools hire out sports halls to the community. One hall holds four pickleball courts, which is exactly the 8 to 16 players you need. The existing Plymouth club reportedly has a waiting list of around 200 people, so the demand is there.</p>
 <p class="small">The 200 figure is what mum was told when she joined the list. I couldn't check it online.</p>
 </div>
 <div>
 <h3>Three things to check before committing</h3>
 <ul class="checks">
-<li><b>1. When the hall is free</b>In term time, schools use their halls for PE all day. Community lets are usually weekday evenings from about 5 or 6pm, weekends, and the school holidays. Ask about early-evening slots like 5 to 7pm, and Saturday or Sunday mornings.</li>
-<li><b>2. What the hall costs</b>Neither school publishes its prices. School halls in Plymouth usually charge somewhere between £30 and £60 an hour for a full hall. That's my estimate, so get a real quote. Hele's says VAT, caretaking and equipment hire may be added.</li>
-<li><b>3. Insurance</b>Schools will want proof of public liability insurance. Pickleball England's club membership includes cover that meets most venues' requirements, so join as a club first.</li>
+<li><span>1</span><div><b>When the hall is free</b>In term time, schools use their halls for PE all day. Community bookings are usually from about 5 or 6pm on weekdays, at weekends and in the school holidays. Ask about early-evening slots like 5 to 7pm, and Saturday or Sunday mornings.</div></li>
+<li><span>2</span><div><b>What the hall costs</b>Neither school publishes its prices. My estimate is about £30 to £60 an hour for a full hall in Plymouth, so get a real quote. Hele's says VAT, caretaking and equipment hire may be added.</div></li>
+<li><span>3</span><div><b>Insurance</b>Schools will want proof of public liability insurance. Pickleball England's club membership includes cover that meets most venues' requirements, so join as a club first.</div></li>
 </ul>
 </div>
 </div></section>
 
 <section class="band blue" id="how"><div class="wrap">
-<h2>How a session works</h2>
-<p class="lead">It runs like a club night, not a class. One organiser, a hall, some portable nets, and a rota so everyone gets a game.</p>
+<p class="kick">A typical session</p>
+<h2>It runs like a club night, not a class</h2>
+<p class="lead">You need one organiser, a hall, four portable nets, and a rota so everyone gets a game.</p>
 <div class="steps">
-<div><h3>Book a place</h3><p>Players book and pay online or by text, up to 16 a session. Newcomers get their first session free.</p></div>
-<div><h3>Set up together</h3><p>Four portable nets go up in about 10 minutes. The hall's badminton lines are almost exactly pickleball size, so only the kitchen line needs a strip of tape.</p></div>
-<div><h3>Warm up</h3><p>10 minutes of gentle movement. Beginners get a quick lesson on scoring and the kitchen rule on court one.</p></div>
-<div><h3>Play doubles</h3><p>Short games to 11 on a rotating board, so everyone mixes partners and nobody sits out for long.</p></div>
-<div><h3>Tea and chat</h3><p>Pack away, then a cuppa. For many players the social side will matter as much as the game.</p></div>
+<div><em>Before</em><h3>Book a place</h3><p>Players book and pay online or by text, up to 16 a session. Newcomers get their first session free.</p></div>
+<div><em>10 min</em><h3>Set up together</h3><p>The nets go up quickly. The hall's badminton lines are almost exactly pickleball size, so only the kitchen line needs a strip of tape.</p></div>
+<div><em>10 min</em><h3>Warm up</h3><p>Gentle movement for everyone. Beginners get a quick lesson on court one.</p></div>
+<div><em>90 min</em><h3>Play doubles</h3><p>Short games to 11 on a rotating board, so everyone mixes partners and nobody sits out for long.</p></div>
+<div><em>After</em><h3>Tea and chat</h3><p>Pack away, then have a cuppa. For many players the social side will matter as much as the game.</p></div>
 </div>
 </div></section>
 
 <section class="band panel" id="venues"><div class="wrap">
-<h2>Where to play in Plympton</h2>
-<p class="lead">Your mum's postcode, PL7 1PG, is a short drive from both schools. Start with Hele's, keep Plympton Academy as the backup, and add outdoor tennis courts in summer.</p>
+<p class="kick">Where to play</p>
+<h2>Two school halls within a few minutes of PL7 1PG</h2>
+<p class="lead">Start with Hele's, keep Plympton Academy as the backup, and add outdoor tennis courts in summer.</p>
 <div class="venues">
-<article class="venue">
+<article class="venue top">
 <span class="tag">First choice</span>
 <h3>Hele's School</h3>
-<p class="small">Plympton, a few minutes from PL7 1PG</p>
-<p>Hele's calls itself a central venue for sport in Plympton, and its lettings page lists:</p>
+<p class="small">Plympton</p>
+<p>Hele's calls itself a central venue for sport in Plympton. Its lettings page lists:</p>
 <ul><li>A sports hall with badminton courts</li><li>A gymnasium</li><li>A 4-court indoor tennis dome, open evenings and weekends and bookable through the LTA's ClubSpark system</li><li>A netball court outdoors</li></ul>
-<p><b>Why it's best:</b> a 4-court badminton hall becomes a 4-court pickleball hall. The tennis dome is a weatherproof option for later, with room for up to 16 pickleball courts if the group grows.</p>
-<p class="small">To ask: the lettings form on heles.plymouth.sch.uk. VAT, caretaking and equipment hire may be extra.</p>
+<p><b>Why it's best:</b> a 4-court badminton hall gives you 4 pickleball courts. The tennis dome is a weatherproof option if the group grows.</p>
+<p class="small">To ask: use the lettings form on heles.plymouth.sch.uk.</p>
 </article>
 <article class="venue">
-<span class="tag b">Strong backup</span>
+<span class="tag">Strong backup</span>
 <h3>Plympton Academy, formerly Ridgeway School</h3>
 <p class="small">Moorland Road, Plymouth PL7 2RS</p>
 <p>Ridgeway School became Plympton Academy in 2011, part of The Thinking Schools Academy Trust. It has:</p>
 <ul><li>A multi-sports hall, refurbished in 2015</li><li>A small fitness gym that's open to the public</li><li>Pitches outside</li></ul>
-<p><b>Why it's worth asking:</b> the school already employs a fitness and lettings assistant, so it's set up to take community bookings.</p>
-<p class="small">To ask: office@plymptonacademy.org.uk. An older listing for the Ridgeway Community Sports Centre gives 01752 335612, which may be out of date.</p>
+<p><b>Why it's worth asking:</b> the school already employs a fitness and lettings assistant, so it's set up for community bookings.</p>
+<p class="small">To ask: email office@plymptonacademy.org.uk. An older listing gives 01752 335612, which may be out of date.</p>
 </article>
 <article class="venue">
-<span class="tag c">Summer extra</span>
+<span class="tag">Summer extra</span>
 <h3>Outdoor tennis courts</h3>
-<p class="small">Plympton Tennis Club and local park courts</p>
-<p>One tennis court fits two pickleball courts with portable nets and some temporary lines. It's cheap, it's out in the fresh air, and it suits daytime play on weekdays, when school halls aren't available.</p>
-<p><b>Catch:</b> the weather. You'll also need the club's permission to mark lines. Some UK tennis clubs now welcome pickleball sessions because they fill quiet court time.</p>
+<p>One tennis court fits two pickleball courts with portable nets. Outdoor courts work for daytime play on weekdays, when the school halls are busy. You'll need the club's permission, and it depends on the weather.</p>
 </article>
 <article class="venue">
-<span class="tag c">Already exists</span>
+<span class="tag">Already exists</span>
 <h3>Plymouth Life Centre</h3>
-<p class="small">Central Park, about 15 to 20 minutes' drive</p>
-<p>It has 12 courts, paddle hire at reception and turn-up-and-play sessions. That's useful for practising, but it isn't local and it isn't aimed at over-60s beginners.</p>
-<p><b>What it shows:</b> people in Plymouth already want to play pickleball. A Plympton group fills a different gap: close to home, with a social feel and built around older players.</p>
+<p>It has 12 courts and turn-up-and-play sessions, about 15 to 20 minutes' drive away. That shows the demand, but it isn't local and it isn't aimed at over-60s beginners.</p>
 </article>
 </div>
-<p class="note"><b>The daytime question.</b> Most retirees would rather play in the morning or afternoon, but school halls are busy then in term time. Three ways round it: start with an early-evening or weekend session; book the school halls for daytime sessions in the holidays; and look for a church or community hall nearby. You need roughly 16 × 9 metres for one court. Many groups start in the evening and add a daytime session once they're established.</p>
+<div class="callout">
+<svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="#0b2a52"/><circle cx="23" cy="23" r="9" fill="#d9f03a"/><g stroke="#d9f03a" stroke-width="3" stroke-linecap="round"><path d="M23 6v4M23 36v4M6 23h4M36 23h4M11 11l3 3M32 32l3 3M11 35l3-3M32 14l3-3"/></g></svg>
+<p><b>The daytime question.</b> Most retirees would rather play in the daytime, but school halls are busy then in term time. Start with an early-evening or weekend slot, use holiday daytimes for taster days, and look for a church or community hall nearby. One court needs roughly 16 × 9 metres.</p>
+</div>
 </div></section>
 
 <section class="band" id="plan"><div class="wrap">
-<h2>The business plan</h2>
-<p class="lead">This is a small community venture, not a get-rich scheme. The goal is for it to pay for itself, build up a small kitty, and give your mum something to look forward to every week when she retires.</p>
-
-<div class="two">
+<p class="kick">The business plan</p>
+<h2>A community club that pays for itself</h2>
+<p class="lead">This isn't a get-rich scheme. The aim is to cover costs, build a small kitty, and give your mum something to look forward to every week when she retires.</p>
+<div class="two" style="margin-top:28px">
 <div>
 <h3>What it is</h3>
-<p><b>Plympton Pickleball 60+</b> runs weekly, beginner-friendly pickleball sessions for people aged about 60 and over in Plympton, Plymstock and the surrounding area. Younger partners and friends are welcome too.</p>
-<h3>Who it's for</h3>
-<ul>
-<li>People who are newly retired and want something active and sociable</li>
-<li>Former tennis, badminton and squash players whose knees prefer a smaller court</li>
-<li>People stuck on the waiting list at the existing club</li>
-<li>Couples and friends who want something to do together</li>
-</ul>
+<p><b>Plympton Pickleball 60+</b> runs weekly, beginner-friendly pickleball for people aged about 60 and over in Plympton, Plymstock and the area around them. Younger partners and friends are welcome too.</p>
 <h3>Why pickleball suits over-60s</h3>
-<p>The court is a quarter of the size of a tennis court. Players serve underarm, the plastic ball is light and slow, and it's played mostly as doubles. It's easy to learn in one session, gentle on the joints, and very social.</p>
+<p>The court is a quarter of the size of a tennis court. Players serve underarm, the light plastic ball moves slowly, and it's played mostly as doubles. It's easy to learn in one session, gentle on the joints, and very social.</p>
 </div>
 <div>
 <h3>How to set it up</h3>
 <p><b>Recommended: a not-for-profit community club,</b> with mum as founder and organiser.</p>
 <ul>
-<li>Pickleball England offers a free club constitution template and a risk assessment template</li>
-<li>Schools are more comfortable letting halls to a constituted club with insurance</li>
+<li>Pickleball England provides club constitution and risk assessment templates</li>
+<li>Schools are more comfortable letting halls to a constituted, insured club</li>
 <li>Being a club opens up grants, such as Sport England's small grants and local community funds</li>
-<li>Session fees cover the costs, and any surplus goes into kit and subsidised sessions</li>
 </ul>
-<p><b>Or, if she wants an income from it:</b> register as a sole trader with HMRC. The first £1,000 a year of trading income is tax-free under the trading allowance. At this size the profit would be modest either way.</p>
-<p class="small">This is general guidance, not tax advice. Check with HMRC or an accountant before deciding.</p>
+<p><b>Or, if she wants an income:</b> register as a sole trader. The first £1,000 a year of trading income is tax-free under HMRC's trading allowance.</p>
+<p class="small">General guidance, not tax advice.</p>
 </div>
 </div>
-
-<h3 style="margin-top:32px">Prices</h3>
+<h3 style="margin-top:28px">Prices</h3>
 <div class="price">
-<div><strong>Free</strong>first taster session, with a paddle to borrow</div>
+<div><strong>Free</strong>first taster, with a paddle to borrow</div>
 <div><strong>£7</strong>pay as you play, for 2 hours</div>
-<div><strong>£24</strong>for a 4-session block, saving £4</div>
-<div><strong>£1</strong>paddle hire, until people buy their own</div>
+<div><strong>£24</strong>for a 4-session block</div>
+<div><strong>£1</strong>paddle hire</div>
 </div>
-<p class="small">Suggested prices. Plymouth Life Centre doesn't publish a pickleball price, so check it before settling on these.</p>
-
-<div class="two" style="margin-top:16px">
+<p class="small">Suggested prices, to check against what Plymouth Life Centre charges.</p>
+<div class="two" style="margin-top:26px">
 <div>
 <h3>Start-up costs</h3>
-<div class="scrollt"><table class="stack">
-<thead><tr><th>Item</th><th class="n">Estimate</th></tr></thead>
-<tbody id="startup"></tbody>
-<tfoot><tr><td>Total</td><td class="n" id="startupTotal"></td></tr></tfoot>
-</table></div>
-<p class="small">All figures are estimates. Pickleball England says 4 wooden paddles and 4 balls cost around £50.</p>
+<div class="tw"><table class="stack"><thead><tr><th>Item</th><th class="n">Estimate</th></tr></thead><tbody id="startup"></tbody><tfoot><tr><td>Total</td><td class="n" id="startupTotal"></td></tr></tfoot></table></div>
+<p class="small">Estimates. Pickleball England says 4 wooden paddles and 4 balls cost around £50.</p>
 </div>
 <div>
-<h3>Where the money goes each session</h3>
-<p class="small">Full hall, 2 hours, 16 players at £7, hall at £45 an hour (estimate)</p>
+<h3>Where £112 of takings goes</h3>
+<p class="small">Full hall for 2 hours, 16 players at £7, hall at an estimated £45 an hour</p>
 <div class="bars" id="split"></div>
-<p>The hall is the only big cost. The two things that make or break it are getting a fair hall price and keeping sessions consistently full.</p>
+<p>The hall is the only big cost. What decides whether it works is getting a fair hall price and keeping sessions full.</p>
 </div>
 </div>
 </div></section>
 
-<section class="band blue" id="numbers"><div class="wrap">
-<h2>Try the numbers</h2>
-<p class="lead">Move the sliders to see whether a session pays for itself. Start with an estimated hall price, then put in the real one once the schools reply.</p>
+<section class="band dark" id="numbers"><div class="wrap">
+<p class="kick">Try the numbers</p>
+<h2>Does a session pay for itself?</h2>
+<p class="lead">Pick a starting point, then change any number. Once the schools quote, put in the real hall price.</p>
 <div class="calc">
 <div>
-<div class="presets">
-<button type="button" data-p="2,1.5,25,10,6,40">Starting small: half hall</button>
-<button type="button" data-p="4,2,45,16,7,46">Full hall</button>
+<div class="presets" id="presets">
+<button type="button" data-p="2,1.5,25,10,6,40">Half hall</button>
+<button type="button" data-p="4,2,45,16,7,46" aria-pressed="true">Full hall</button>
 <button type="button" data-p="4,2,45,16,7,92">Twice a week</button>
 </div>
-<label for="courts">Courts<input type="number" id="courts" min="1" max="8" value="4"><input type="range" id="courtsR" min="1" max="8" value="4" aria-label="Courts slider"></label>
-<label for="hours">Hours per session<input type="number" id="hours" min="1" max="4" step="0.5" value="2"><input type="range" id="hoursR" min="1" max="4" step="0.5" value="2" aria-label="Hours slider"></label>
-<label for="rate">Hall cost per hour (£)<input type="number" id="rate" min="0" max="120" value="45"><input type="range" id="rateR" min="0" max="120" value="45" aria-label="Hall cost slider"></label>
-<label for="players">Players per session<input type="number" id="players" min="0" max="40" value="16"><input type="range" id="playersR" min="0" max="40" value="16" aria-label="Players slider"></label>
-<label for="price">Price per player (£)<input type="number" id="price" min="0" max="20" step="0.5" value="7"><input type="range" id="priceR" min="0" max="20" step="0.5" value="7" aria-label="Price slider"></label>
-<label for="weeks">Sessions per year<input type="number" id="weeks" min="1" max="150" value="46"><input type="range" id="weeksR" min="1" max="150" value="46" aria-label="Sessions per year slider"></label>
+<label for="courts">Courts<input type="number" id="courts" min="1" max="8" value="4"><input type="range" id="courtsR" min="1" max="8" value="4" aria-label="Courts"></label>
+<label for="hours">Hours per session<input type="number" id="hours" min="1" max="4" step="0.5" value="2"><input type="range" id="hoursR" min="1" max="4" step="0.5" value="2" aria-label="Hours per session"></label>
+<label for="rate">Hall cost per hour (£)<input type="number" id="rate" min="0" max="120" value="45"><input type="range" id="rateR" min="0" max="120" value="45" aria-label="Hall cost per hour"></label>
+<label for="players">Players per session<input type="number" id="players" min="0" max="40" value="16"><input type="range" id="playersR" min="0" max="40" value="16" aria-label="Players per session"></label>
+<label for="price">Price per player (£)<input type="number" id="price" min="0" max="20" step="0.5" value="7"><input type="range" id="priceR" min="0" max="20" step="0.5" value="7" aria-label="Price per player"></label>
+<label for="weeks">Sessions per year<input type="number" id="weeks" min="1" max="150" value="46"><input type="range" id="weeksR" min="1" max="150" value="46" aria-label="Sessions per year"></label>
 </div>
 <div class="out" aria-live="polite">
 <div>Surplus per year</div>
@@ -350,149 +430,209 @@ footer p{max-width:none}
 <div class="row"><span>Takings per session</span><b id="oIn"></b></div>
 <div class="row"><span>Hall cost per session</span><b id="oCost"></b></div>
 <div class="row"><span>Surplus per session</span><b id="oNet"></b></div>
-<div class="row"><span>Players needed to break even</span><b id="oBE"></b></div>
-<div class="row"><span>Start-up kit paid off after</span><b id="oPay"></b></div>
+<div class="row"><span>Players to break even</span><b id="oBE"></b></div>
+<div class="row"><span>Kit paid off after</span><b id="oPay"></b></div>
 <div class="row"><span>Court space</span><b id="oCap"></b></div>
-<p id="oMsg" style="margin:14px 0 0;color:#d6e5f7"></p>
+<p id="oMsg" style="margin:16px 0 0;color:#c9d8ec"></p>
 </div>
 </div>
 </div></section>
 
-<section class="band panel"><div class="wrap two">
+<section class="band" id="marketing"><div class="wrap">
+<p class="kick">Marketing strategy</p>
+<h2>Find 16 regulars by going where over-60s already are</h2>
+<p class="lead">This audience mostly hears about things from friends, local Facebook groups, noticeboards and clubs they already belong to, not from adverts. So the plan relies on face-to-face contact, partners and free taster sessions, with very little paid advertising.</p>
+<div class="goal">
+<div><strong>60</strong>people on the interest list before launch</div>
+<div><strong>30</strong>at free taster sessions in May and June</div>
+<div><strong>16</strong>regulars by the end of August 2027</div>
+</div>
+
+<h3>Who we're talking to</h3>
+<div class="people">
+<div><b>The new retiree</b><p>Aged 60 to 67, newly free during the week, and looking for routine, fitness and new friends.</p><q>I want something to get me out of the house.</q></div>
+<div><b>The former racquet player</b><p>Aged 65 to 75. Used to play tennis, badminton or squash, but their knees prefer a smaller court now.</p><q>I miss playing properly.</q></div>
+<div><b>The waitlister</b><p>Already keen on pickleball and stuck on the list at the existing club. This is the quickest group to win over.</p><q>I've been waiting months.</q></div>
+<div><b>The couple</b><p>Partners looking for something to do together that's active and sociable.</p><q>Something we can both do.</q></div>
+</div>
+
+<h3>One message, said everywhere</h3>
+<p style="font:800 clamp(24px,3.4vw,34px)/1.2 Archivo,sans-serif;font-stretch:112%;max-width:28ch;color:var(--hi);margin:8px 0 14px">Friendly pickleball for over-60s in Plympton. No waiting list, paddles provided, first session free.</p>
+<p>Supporting points: you can learn it in an hour, it's gentle on the joints, it's five minutes from home, and there's tea afterwards.</p>
+
+<h3 style="margin-top:30px">Where to spend the effort</h3>
+<p class="small">Bar length shows the expected return for the effort, as a judgement rather than measured data.</p>
+<div class="chan" id="chan"></div>
+</div></section>
+
+<section class="band dark"><div class="wrap">
+<p class="kick">Four phases</p>
+<h2>From the first conversation to a full hall</h2>
+<div class="phases">
+<div><b>February to April</b><h3>Build the list</h3><ul><li>Set up a Facebook page and post in local groups</li><li>Put posters up and hand out flyers</li><li>Contact the existing club, the U3A and GP surgeries</li><li>Collect sign-ups on the website</li></ul></div>
+<div><b>May</b><h3>Launch</h3><ul><li>A free taster day in the half-term holiday</li><li>A story for the local paper and radio</li><li>Photos taken on the day</li><li>The first weekly session</li></ul></div>
+<div><b>June to August</b><h3>Fill the hall</h3><ul><li>Bring-a-friend weeks</li><li>4-session blocks</li><li>Outdoor summer sessions</li><li>A weekly Facebook post</li></ul></div>
+<div><b>September onwards</b><h3>Keep them coming</h3><ul><li>A WhatsApp group</li><li>A monthly social</li><li>A friendly ladder competition</li><li>A second session if numbers allow</li></ul></div>
+</div>
+<h3 style="margin-top:40px;color:#fff">The marketing deck</h3>
+<p class="lead">All 13 slides are here to swipe through. The PowerPoint and PDF versions are sent separately.</p>
+<div class="gal" id="gal" tabindex="0" aria-label="Marketing deck slides"><figure><img src="slides/s-01.jpg" alt="Slide 1: Title" loading="lazy" width="1280" height="720"><figcaption>1 of 13 · Title</figcaption></figure><figure><img src="slides/s-02.jpg" alt="Slide 2: Demand is there" loading="lazy" width="1280" height="720"><figcaption>2 of 13 · Demand is there</figcaption></figure><figure><img src="slides/s-03.jpg" alt="Slide 3: The goal: 16 regulars" loading="lazy" width="1280" height="720"><figcaption>3 of 13 · The goal: 16 regulars</figcaption></figure><figure><img src="slides/s-04.jpg" alt="Slide 4: Who we're talking to" loading="lazy" width="1280" height="720"><figcaption>4 of 13 · Who we're talking to</figcaption></figure><figure><img src="slides/s-05.jpg" alt="Slide 5: One message" loading="lazy" width="1280" height="720"><figcaption>5 of 13 · One message</figcaption></figure><figure><img src="slides/s-06.jpg" alt="Slide 6: Lead with people, not adverts" loading="lazy" width="1280" height="720"><figcaption>6 of 13 · Lead with people, not adverts</figcaption></figure><figure><img src="slides/s-07.jpg" alt="Slide 7: Six partners" loading="lazy" width="1280" height="720"><figcaption>7 of 13 · Six partners</figcaption></figure><figure><img src="slides/s-08.jpg" alt="Slide 8: Four phases" loading="lazy" width="1280" height="720"><figcaption>8 of 13 · Four phases</figcaption></figure><figure><img src="slides/s-09.jpg" alt="Slide 9: The taster day" loading="lazy" width="1280" height="720"><figcaption>9 of 13 · The taster day</figcaption></figure><figure><img src="slides/s-10.jpg" alt="Slide 10: Weekly content and photos" loading="lazy" width="1280" height="720"><figcaption>10 of 13 · Weekly content and photos</figcaption></figure><figure><img src="slides/s-11.jpg" alt="Slide 11: Budget: about £140" loading="lazy" width="1280" height="720"><figcaption>11 of 13 · Budget: about £140</figcaption></figure><figure><img src="slides/s-12.jpg" alt="Slide 12: Six numbers to check" loading="lazy" width="1280" height="720"><figcaption>12 of 13 · Six numbers to check</figcaption></figure><figure><img src="slides/s-13.jpg" alt="Slide 13: The next 30 days" loading="lazy" width="1280" height="720"><figcaption>13 of 13 · The next 30 days</figcaption></figure></div>
+<div class="galnav"><button type="button" id="gp" aria-label="Previous slide">‹</button><button type="button" id="gn" aria-label="Next slide">›</button><span id="gc">1 of 13</span></div>
+</div></section>
+
+<section class="band panel" id="photos"><div class="wrap">
+<p class="kick">Lifestyle photography</p>
+<h2>Real people mid-rally, laughing, in good light</h2>
+<p class="lead">Photos will sell this more than any words. They should show people who look like the players you want to attract: over 60, fit-ish but not athletes, having fun with friends. Use stock photos to launch, then replace them with your own as soon as the taster day happens.</p>
+<div class="shots" id="shots"></div>
+<div class="rules">
 <div>
-<h3>Finding players</h3>
+<h3>How the photos should look</h3>
 <ul>
-<li><b>Contact the existing club.</b> Ask whether they'll pass on details to people on their 200-strong waiting list. Frame it as helping with their backlog, not competing.</li>
-<li><b>Local Facebook groups</b> for Plympton and Plymstock community news</li>
-<li><b>Plymouth U3A</b> and other retirement and social groups</li>
-<li><b>Posters</b> in Plympton library, GP surgeries, pharmacies, church halls and Ridgeway shops. Social prescribers at GP surgeries actively look for activities like this.</li>
-<li><b>Free taster days</b> during the school holidays, when the halls are free in the daytime</li>
-<li><b>Word of mouth.</b> Bring-a-friend sessions work well.</li>
+<li><b>Real ages.</b> Choose people aged 60 to 75 with grey hair and everyday kit, not 30-year-old models.</li>
+<li><b>Warm, natural light.</b> Use window light in the hall, or golden hour outdoors. Avoid harsh flash.</li>
+<li><b>Movement and laughter.</b> Show people mid-shot and celebrating a point, not posed in a line.</li>
+<li><b>Small groups.</b> Two to four people, so it feels friendly rather than like a crowd.</li>
+<li><b>Colour.</b> Look for blue courts and yellow balls, which match the site's colours.</li>
+<li><b>Shoot in portrait as well as landscape,</b> so the photos work on phones, in Facebook posts and on posters.</li>
 </ul>
-<p>You only need 16 regulars. If 1 in 10 people who hear about it come along once, and half of those keep coming, about 300 people need to hear about it.</p>
 </div>
 <div>
-<h3>Safety and running well</h3>
+<h3>Where to get them</h3>
+<p>These are free to use under the sites' own licences. Search for "senior pickleball", "older couple pickleball" or "retirees racket sport".</p>
+<div class="srcs">
+<a href="https://unsplash.com/s/photos/senior-pickleball">Unsplash</a>
+<a href="https://www.pexels.com/search/senior%20pickleball/">Pexels</a>
+<a href="https://pixabay.com/images/search/pickleball%20seniors/">Pixabay</a>
+<a href="https://ageing-better.org.uk/age-positive-image-library">Ageing Better image library</a>
+</div>
+<p style="margin-top:16px"><b>Better still, take your own.</b> Ask a friend with a good phone to photograph the taster day. Get each person's written permission before using their photo, and give anyone who'd rather not be photographed a coloured wristband.</p>
+<p class="small">Check each photo's licence before using it, and avoid photos that show recognisable brands or venues that aren't yours.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+<div>
+<p class="kick">Running it well</p>
+<h2>Safe, simple, sociable</h2>
 <ul>
 <li>A written risk assessment, using Pickleball England's template</li>
 <li>A first aid kit at every session, and know where the venue's defibrillator is</li>
 <li>A gentle warm-up every time, plus advice on proper court shoes and water</li>
-<li>A simple health and emergency contact form for each player</li>
+<li>A short health and emergency contact form for each player</li>
 <li>In an emergency, call <b>999</b></li>
-<li>Mum could take a Pickleball England leader or coaching course for confidence</li>
-<li>Keep a simple spreadsheet of who came, who paid, and what's in the kitty</li>
+<li>A Pickleball England leader or coaching course for mum</li>
+<li>A simple spreadsheet of who came, who paid and what's in the kitty</li>
 </ul>
+</div>
+<div>
+<h3>What could go wrong</h3>
+<div class="tw"><table class="stack"><thead><tr><th>Risk</th><th>What to do</th></tr></thead><tbody id="risks"></tbody></table></div>
 </div>
 </div></section>
 
-<section class="band"><div class="wrap">
-<h2>What could go wrong, and what to do about it</h2>
-<div class="scrollt"><table class="stack">
-<thead><tr><th>Risk</th><th>How likely</th><th>What to do</th></tr></thead>
-<tbody id="risks"></tbody>
-</table></div>
-</div></section>
-
 <section class="band panel" id="launch"><div class="wrap">
+<p class="kick">Launch plan</p>
 <h2>From now to the first serve</h2>
-<p class="lead">Aim to play the first session in the month she retires, so she finishes work on a Friday and plays pickleball the next week.</p>
+<p class="lead">The aim is for her to finish work and be playing pickleball the following week.</p>
 <div class="tl" id="tl"></div>
 </div></section>
 
 <section class="band" id="join"><div class="wrap two">
 <div>
-<h2>Register interest</h2>
-<p class="lead">Fancy a game? Leave your details and we'll let you know when the first session is booked.</p>
-<p class="small">This is a preview of how the sign-up will look. It doesn't send anything yet. Once the site is live, it will go to the organiser's email.</p>
+<p class="kick">Register interest</p>
+<h2>Fancy a game?</h2>
+<p class="lead">Leave your details and we'll tell you when the first free taster session is booked.</p>
+<p class="small">This is a preview and doesn't send anything yet. Once the site is live, it will go to the organiser.</p>
 </div>
 <form id="f">
 <label for="nm">Your name<input id="nm" autocomplete="name" required></label>
 <label for="ct">Email or phone number<input id="ct" autocomplete="email" required></label>
 <label for="lv">Have you played before?<select id="lv"><option>Never, but I'd like to try</option><option>A few times</option><option>I play regularly</option></select></label>
 <label for="tm">Best time for you<select id="tm"><option>Weekday early evening</option><option>Weekend morning</option><option>Daytime, school holidays</option><option>Any time</option></select></label>
+<label for="hd">How did you hear about us?<select id="hd"><option>A friend</option><option>Facebook</option><option>A poster or flyer</option><option>Another club or group</option><option>Something else</option></select></label>
 <button class="btn" type="submit">Count me in</button>
-<div id="thanks" role="status">Thanks! In the live site, this would add you to the interest list.</div>
+<div id="thanks" role="status">Thanks! In the live site, this adds you to the interest list.</div>
 </form>
 </div></section>
 
 <footer class="band"><div class="wrap">
-<p><b>Plympton Pickleball 60+</b>, a working name for a proposed community group in Plympton, Plymouth.</p>
-<p>Venue details come from the schools' own pages and public listings as of December 2026, and may change. Hall prices, kit costs and insurance figures are estimates until the venues and Pickleball England confirm them. Useful links: <a href="https://www.pickleballengland.org/starting-a-new-club/">Pickleball England: starting a new club</a>, <a href="https://www.pickleballengland.org/pickleball-club-insurance/">club insurance</a>, <a href="https://www.heles.plymouth.sch.uk/lettings">Hele's School lettings</a>, <a href="https://plymouthactive.co.uk/activities/indoor-sports-activities">Plymouth Active indoor sports</a>.</p>
+<p><b style="color:#fff">Plympton Pickleball 60+</b>, a working name for a proposed community group in Plympton, Plymouth.</p>
+<p>Venue details come from the schools' own pages and public listings as of December 2026. Hall prices, kit costs and insurance figures are estimates until the venues and Pickleball England confirm them. Useful links: <a href="https://www.pickleballengland.org/starting-a-new-club/">Pickleball England: starting a new club</a>, <a href="https://www.pickleballengland.org/pickleball-club-insurance/">club insurance</a>, <a href="https://www.heles.plymouth.sch.uk/lettings">Hele's School lettings</a>, <a href="https://plymouthactive.co.uk/activities/indoor-sports-activities">Plymouth Active indoor sports</a>.</p>
 </div></footer>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-const gbp=n=>(n<0?'−':'')+'£'+Math.abs(n).toLocaleString('en-GB',{maximumFractionDigits:0});
+const gbp=n=>(n<0?'−':'')+'£'+Math.abs(Math.round(n)).toLocaleString('en-GB');
 
-const startup=[
- ['4 portable pickleball nets',360],
- ['12 loan paddles',150],
- ['3 dozen indoor balls',60],
- ['Court tape for kitchen lines',40],
- ['First aid kit',25],
- ['Flyers, posters and a banner',60],
- ['Pickleball England club membership with insurance (check the price)',100],
- ['Website domain for a year',15]
-];
+const startup=[['4 portable pickleball nets',360],['12 loan paddles',150],['3 dozen indoor balls',60],['Court tape for kitchen lines',40],['First aid kit',25],['Flyers, posters and a banner',60],['Pickleball England membership with insurance (check the price)',100],['Website domain for a year',15]];
 const kit=startup.reduce((a,r)=>a+r[1],0);
 $('startup').innerHTML=startup.map(r=>`<tr><td>${r[0]}</td><td class="n">${gbp(r[1])}</td></tr>`).join('');
 $('startupTotal').textContent=gbp(kit);
 
-const split=[['Hall hire',90],['Into the kitty',22]];
-const tot=112;
-$('split').innerHTML=split.map(r=>`<div class="bar"><span>${r[0]}</span><span><i style="width:${r[1]/tot*100}%"></i></span><span>${gbp(r[1])}</span></div>`).join('')+`<div class="bar"><span><b>Takings</b></span><span><i style="width:100%;background:var(--ball)"></i></span><span>${gbp(tot)}</span></div>`;
+$('split').innerHTML=[['Hall hire',90,'var(--court)'],['Kitty',22,'var(--orange)']].map(r=>`<div class="bar"><span>${r[0]}</span><span><i style="width:${r[1]/112*100}%;background:${r[2]}"></i></span><span>${gbp(r[1])}</span></div>`).join('');
 
-const risks=[
- ['No hall slot at a time that suits retirees','Medium','Start with early-evening or weekend sessions, use holiday daytimes, and look at church or community halls'],
- ['Hall costs more than expected','Medium','Get quotes from both schools, ask about a block-booking or community rate, and use half the hall to begin with'],
- ['Not enough players at first','Low to medium','Free tasters, contact the existing club about its waiting list, and start with 2 courts'],
- ['Injuries such as falls or strains','Low','Warm-ups, proper shoes, a first aid kit, insurance, and a risk assessment'],
- ['Everything depends on mum','Medium','Recruit 2 or 3 volunteers early to share setting up and bookings'],
- ['Rival sessions start nearby','Low','A friendly, local, over-60s focus is hard to copy, and working with other clubs beats competing with them']
-];
-$('risks').innerHTML=risks.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+const chan=[
+['Word of mouth',100,'Bring-a-friend sessions, and mum\'s own network of friends, neighbours and ex-colleagues'],
+['Partners',90,'The existing club\'s waiting list, Plymouth U3A, Age UK Plymouth, GP social prescribers and churches'],
+['Free taster days',85,'Daytime sessions in the school holidays, with no commitment and paddles provided'],
+['Local Facebook groups',75,'Plympton and Plymstock community groups, plus her own page and events'],
+['Posters and flyers',60,'The library, GP surgeries, pharmacies, Ridgeway shops and supermarket noticeboards'],
+['Local press and radio',50,'A human-interest story about a retiree who started her own club, for the local paper and radio'],
+['Nextdoor',40,'Neighbourhood posts and an event listing'],
+['Paid Facebook ads',20,'Optional. £30 targeted at people aged 60 and over within about 5 km, only if the list stalls']];
+$('chan').innerHTML=chan.map(r=>`<div><b>${r[0]}</b><span><i style="width:${r[1]}%"></i></span><em>${r[2]}</em></div>`).join('');
 
-const tl=[
- ['January 2027','Talk it through with friends and find 2 or 3 people keen to help. Join Pickleball England as a club and set up insurance.'],
- ['February 2027','Email Hele\'s and Plympton Academy for hall prices and free slots. Ask Plympton Tennis Club about summer court time.'],
- ['March 2027','Choose the venue and a weekly slot. Order the nets, paddles and balls. Write the risk assessment.'],
- ['April 2027','Put the website live, put posters up, post in Facebook groups, contact the existing club and the U3A, and collect sign-ups.'],
- ['May 2027','The first session: 2 courts, a free taster, tea afterwards.',1],
- ['Summer 2027','Move to the full hall with 4 courts. Add outdoor or holiday daytime sessions and start the 4-session blocks.'],
- ['Autumn 2027','Add a second weekly session if numbers allow, and apply for a small grant to buy more kit.']
-];
+// photo shot list with drawn placeholders
+const art={
+rally:`<rect width="400" height="300" fill="#1f5fa8"/><polygon points="60,120 340,120 400,300 0,300" fill="#2a6cb8"/><g stroke="#fff" stroke-width="3" fill="none"><polygon points="60,120 340,120 400,300 0,300"/><line x1="30" y1="200" x2="370" y2="200"/></g><rect x="20" y="186" width="360" height="22" fill="#0b1a2c" opacity=".35"/><rect x="20" y="182" width="360" height="5" fill="#fff"/><circle cx="250" cy="90" r="16" fill="#d9f03a"/><path d="M110 270 Q 180 60 240 92" stroke="#fff" stroke-width="2" stroke-dasharray="3 8" fill="none"/>`,
+laugh:`<rect width="400" height="300" fill="#f26b38"/><circle cx="150" cy="150" r="70" fill="#f78a5c"/><circle cx="260" cy="160" r="62" fill="#f99c74"/><circle cx="150" cy="120" r="28" fill="#fff" opacity=".85"/><circle cx="260" cy="132" r="25" fill="#fff" opacity=".85"/><path d="M98 230 q52 -50 104 0Z M212 236 q48 -46 96 0Z" fill="#fff" opacity=".85"/>`,
+paddles:`<rect width="400" height="300" fill="#0b2a52"/><g transform="translate(160 150) rotate(-25)"><rect x="-8" y="40" width="16" height="60" rx="6" fill="#26313f"/><ellipse rx="44" ry="54" fill="#f26b38"/></g><g transform="translate(250 140) rotate(22)"><rect x="-8" y="40" width="16" height="60" rx="6" fill="#26313f"/><ellipse rx="44" ry="54" fill="#1f5fa8" stroke="#d9f03a" stroke-width="4"/></g><circle cx="206" cy="232" r="18" fill="#d9f03a"/>`,
+tea:`<rect width="400" height="300" fill="#d9a565"/><rect y="200" width="400" height="100" fill="#c58f52"/><g><rect x="120" y="140" width="70" height="66" rx="10" fill="#fff"/><path d="M190 156 q24 6 0 34" stroke="#fff" stroke-width="8" fill="none"/><rect x="220" y="150" width="62" height="56" rx="10" fill="#1f5fa8"/><path d="M282 164 q22 6 0 30" stroke="#1f5fa8" stroke-width="8" fill="none"/></g><path d="M140 128 q10 -14 0 -28 M162 128 q10 -14 0 -28" stroke="#fff" stroke-width="4" fill="none" opacity=".7"/><circle cx="320" cy="218" r="16" fill="#d9f03a"/>`,
+welcome:`<rect width="400" height="300" fill="#d9f03a"/><circle cx="200" cy="150" r="100" fill="#c7de2c"/><g transform="translate(200 140) rotate(-18)"><rect x="-9" y="46" width="18" height="70" rx="7" fill="#26313f"/><ellipse rx="52" ry="62" fill="#0b2a52"/><ellipse rx="52" ry="62" fill="none" stroke="#fff" stroke-width="4" opacity=".6"/></g><circle cx="286" cy="214" r="20" fill="#fff"/><g fill="#c7de2c"><circle cx="279" cy="207" r="3.5"/><circle cx="292" cy="209" r="3.5"/><circle cx="285" cy="221" r="3.5"/></g>`,
+outdoor:`<rect width="400" height="300" fill="#f7c76a"/><circle cx="310" cy="80" r="40" fill="#fff2c4"/><rect y="170" width="400" height="130" fill="#2a6cb8"/><g stroke="#fff" stroke-width="3"><path d="M0 230H400M200 170V300"/></g><rect x="40" y="150" width="320" height="20" fill="#0b1a2c" opacity=".3"/><rect x="40" y="146" width="320" height="5" fill="#fff"/><circle cx="130" cy="120" r="14" fill="#d9f03a"/>`};
+const shots=[
+['rally','Hero shot','The rally at the net','Four players in their 60s and 70s at the kitchen line in a bright hall, with the ball in the air between them and a blur of movement.','Use it for the website hero, the Facebook cover and the poster.'],
+['laugh','Social','Laughing between points','Two friends sharing a joke after a point, with paddles lowered and genuine smiles.','Use it in the "Who it\'s for" section and in Facebook posts.'],
+['paddles','Detail','Kit close-up','Colourful paddles and a yellow ball on the blue court, shot from above.','Use it on flyers and as a background for text.'],
+['tea','Community','Tea afterwards','Mugs, biscuits and chatter on the benches after the session. This is the moment that keeps people coming back.','Use it in the "How it works" section and in retention posts.'],
+['welcome','Beginners','First lesson','A smiling organiser showing a newcomer how to hold the paddle, at a relaxed and patient pace.','Use it on the taster day page and in the "first session free" message.'],
+['outdoor','Summer','Golden-hour outdoors','An outdoor court in warm evening light, with players in shorts and sun hats.','Use it for summer sessions and the Instagram grid.']];
+$('shots').innerHTML=shots.map(s=>`<article class="shot"><div class="ph"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[s[0]]}</svg><b>${s[1]}</b></div><div class="tx"><h3>${s[2]}</h3><p>${s[3]}</p><p class="use">${s[4]}</p></div></article>`).join('');
+
+const risks=[['No hall slot at a time that suits retirees','Use early-evening and weekend slots, holiday daytimes, or a church or community hall'],['Hall costs more than expected','Get quotes from both schools, ask for a block-booking rate, and use half the hall at first'],['Not enough players at first','Run free tasters, contact the existing club about its waiting list, and start with 2 courts'],['Injuries such as falls or strains','Warm-ups, proper shoes, a first aid kit and insurance'],['Everything depends on mum','Recruit 2 or 3 volunteers early to share the jobs']];
+$('risks').innerHTML=risks.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('');
+
+const tl=[['January 2027','Find 2 or 3 people keen to help. Join Pickleball England as a club and set up insurance.'],['February 2027','Ask Hele\'s and Plympton Academy for prices and free slots. Ask Plympton Tennis Club about summer court time.'],['March 2027','Choose the venue and slot. Order the kit. Write the risk assessment. Set up the Facebook page.'],['April 2027','Put the website live, put posters up, contact partners and collect sign-ups.'],['May 2027','Hold a free taster day in half term, then the first weekly session.',1],['Summer 2027','Move to the full hall with 4 courts. Add outdoor sessions and 4-session blocks.'],['Autumn 2027','Add a second weekly session, and apply for a small grant to buy more kit.']];
 $('tl').innerHTML=tl.map(r=>`<div${r[2]?' class="go"':''}><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
 
 const ids=['courts','hours','rate','players','price','weeks'];
 function calc(){
  const v={};ids.forEach(i=>v[i]=Math.max(0,parseFloat($(i).value)||0));
- const inc=v.players*v.price, cost=v.rate*v.hours, net=inc-cost, yr=net*v.weeks;
+ const inc=v.players*v.price,cost=v.rate*v.hours,net=inc-cost,cap=v.courts*4;
  const be=v.price>0?Math.ceil(cost/v.price):Infinity;
- const cap=v.courts*4;
- $('oIn').textContent=gbp(inc);$('oCost').textContent=gbp(cost);
- $('oNet').textContent=gbp(net);$('oYear').textContent=gbp(yr);
+ $('oIn').textContent=gbp(inc);$('oCost').textContent=gbp(cost);$('oNet').textContent=gbp(net);$('oYear').textContent=gbp(net*v.weeks);
  $('oBE').textContent=isFinite(be)?be+' players':'Set a price';
  $('oPay').textContent=net>0?Math.ceil(kit/net)+' sessions':'Not yet';
- $('oCap').textContent=cap+' on court at once, about '+(cap+v.courts)+' with rotation';
- let m;
- if(v.players>cap+v.courts) m='That\'s more players than the courts can comfortably rotate. Add a court or cap bookings.';
- else if(net<0) m='This loses money each session. Try a cheaper hall, fewer hours, or a slightly higher price.';
- else if(net<10) m='This just about covers the hall. It works if numbers hold, but there\'s little spare for kit.';
- else m='This pays for itself and builds a kitty for new kit, a coaching course, or a cheaper session for anyone who needs it.';
- $('oMsg').textContent=m;
+ $('oCap').textContent=cap+' playing, about '+(cap+v.courts)+' with rotation';
+ $('oMsg').textContent=v.players>cap+v.courts?'That\'s more players than the courts can comfortably rotate. Add a court or cap bookings.':net<0?'This loses money each session. Try a cheaper hall, fewer hours or a slightly higher price.':net<10?'This just about covers the hall. It works if numbers hold, but there\'s little spare.':'This pays for itself and builds a kitty for kit, a coaching course, or a cheaper session for anyone who needs it.';
 }
-ids.forEach(i=>{
- const n=$(i),r=$(i+'R');
- n.addEventListener('input',()=>{r.value=n.value;calc()});
- r.addEventListener('input',()=>{n.value=r.value;calc()});
-});
-document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('click',()=>{
- b.dataset.p.split(',').forEach((x,k)=>{$(ids[k]).value=x;$(ids[k]+'R').value=x});calc();
-}));
+ids.forEach(i=>{const n=$(i),r=$(i+'R');n.addEventListener('input',()=>{r.value=n.value;clearP();calc()});r.addEventListener('input',()=>{n.value=r.value;clearP();calc()})});
+const pb=[...document.querySelectorAll('#presets button')];
+function clearP(){pb.forEach(b=>b.setAttribute('aria-pressed','false'))}
+pb.forEach(b=>b.addEventListener('click',()=>{b.dataset.p.split(',').forEach((x,k)=>{$(ids[k]).value=x;$(ids[k]+'R').value=x});clearP();b.setAttribute('aria-pressed','true');calc()}));
 calc();
 
-$('f').addEventListener('submit',e=>{e.preventDefault();$('thanks').style.display='block';e.target.reset();});
+
+const gal=$('gal'),figsEl=[...gal.children];let gi=0;
+const go=k=>{gi=Math.max(0,Math.min(figsEl.length-1,k));figsEl[gi].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest',inline:'center'})};
+$('gp').addEventListener('click',()=>go(gi-1));$('gn').addEventListener('click',()=>go(gi+1));
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(gi+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(gi-1)}});
+const gio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&en.intersectionRatio>.6){gi=figsEl.indexOf(en.target);$('gc').textContent=(gi+1)+' of '+figsEl.length}}),{root:gal,threshold:[.6]});
+figsEl.forEach(f=>gio.observe(f));
+$('f').addEventListener('submit',e=>{e.preventDefault();$('thanks').style.display='block';e.target.reset()});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
